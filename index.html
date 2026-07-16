@@ -22,80 +22,100 @@
   h1,h2,h3{font-family:'Playfair Display',serif;}
   .container{max-width:1080px;margin:0 auto;padding:0 20px;}
 
-  /* HERO */
+  /* ===== HERO: photo wall magazine style ===== */
   .hero{
-    background:linear-gradient(160deg,#fffaf5 0%,#f6ece1 55%,#efdfcd 100%);
-    padding:48px 20px 64px;
+    position:relative;
+    min-height:100vh;
+    background:var(--dark);
     overflow:hidden;
+    display:flex;align-items:center;justify-content:center;
   }
-  .hero-inner{
-    max-width:1080px;margin:0 auto;
-    display:grid;grid-template-columns:1.05fr 1fr;gap:40px;align-items:center;
+  .wall{
+    position:absolute;
+    inset:-14% -8%;
+    display:flex;flex-wrap:wrap;
+    align-content:flex-start;
+    transform:rotate(-4deg);
+  }
+  .wall img{
+    width:23%;
+    aspect-ratio:2/3;
+    object-fit:cover;object-position:top center;
+    border:5px solid #fff;
+    border-radius:6px;
+    box-shadow:0 14px 34px rgba(0,0,0,0.38);
+    margin:-2.2% -1.4% 0 0;
+  }
+  .wall img:nth-child(odd){transform:rotate(2.4deg) translateY(14px);}
+  .wall img:nth-child(even){transform:rotate(-2deg);}
+  .wall img:nth-child(3n){transform:rotate(1.2deg) translateY(-10px);}
+  .hero::after{
+    content:"";position:absolute;inset:0;
+    background:radial-gradient(ellipse at center, rgba(24,17,17,0.68) 0%, rgba(24,17,17,0.5) 45%, rgba(24,17,17,0.62) 100%);
+  }
+  .hero-content{
+    position:relative;z-index:5;text-align:center;color:#fff;
+    padding:46px 22px;max-width:660px;
   }
   .hero-eyebrow{
-    letter-spacing:4px;font-size:12px;text-transform:uppercase;
-    color:var(--gold-dark);font-weight:700;margin-bottom:16px;
+    letter-spacing:5px;font-size:12px;text-transform:uppercase;
+    color:var(--gold);font-weight:700;margin-bottom:16px;
   }
   .hero h1{
-    font-size:clamp(38px,5.4vw,64px);font-weight:700;color:var(--dark);
-    line-height:1.12;margin-bottom:18px;
+    font-size:clamp(42px,7vw,76px);font-weight:700;line-height:1.08;
+    margin-bottom:16px;text-shadow:0 4px 30px rgba(0,0,0,0.5);
   }
-  .hero h1 em{font-style:italic;color:var(--gold-dark);}
-  .hero p.sub{font-size:clamp(15px,1.8vw,18px);color:#6b5a54;max-width:480px;margin-bottom:26px;}
-  .hero-meta{display:flex;flex-direction:column;gap:10px;margin-bottom:30px;}
+  .hero h1 em{font-style:italic;color:var(--gold);}
+  .hero p.sub{font-size:clamp(15px,2vw,18px);color:#f2e7da;margin-bottom:24px;}
+  .hero-meta{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-bottom:28px;}
   .meta-pill{
-    display:inline-flex;align-items:center;gap:10px;
-    background:#fff;border:1px solid #eadbc8;border-radius:100px;
-    padding:10px 20px;font-size:14.5px;width:fit-content;
-    box-shadow:0 2px 10px rgba(43,34,34,0.05);
+    display:inline-flex;align-items:center;gap:8px;
+    background:rgba(255,255,255,0.12);border:1px solid rgba(255,255,255,0.3);
+    backdrop-filter:blur(8px);border-radius:100px;
+    padding:10px 20px;font-size:14px;color:#fff;
   }
-  .meta-pill strong{color:var(--dark);}
+  .meta-pill strong{color:var(--gold);}
   .btn{
-    display:inline-block;background:var(--dark);color:#f6ece1;font-weight:600;
-    padding:17px 46px;border-radius:100px;text-decoration:none;font-size:16px;
+    display:inline-block;background:var(--gold);color:var(--dark);font-weight:700;
+    padding:17px 48px;border-radius:100px;text-decoration:none;font-size:16px;
     letter-spacing:0.5px;transition:all .25s ease;border:none;cursor:pointer;
   }
-  .btn:hover{background:#453636;transform:translateY(-2px);}
-  .btn.gold{background:var(--gold);color:var(--dark);}
-  .btn.gold:hover{background:var(--gold-dark);}
+  .btn:hover{background:#fff;transform:translateY(-2px);}
 
-  /* collage */
-  .collage{position:relative;height:560px;}
-  .collage img{
-    position:absolute;object-fit:cover;border-radius:14px;
-    box-shadow:0 18px 44px rgba(43,34,34,0.22);
-  }
-  .collage .c1{width:62%;height:88%;left:0;top:6%;z-index:2;}
-  .collage .c2{width:44%;height:56%;right:0;top:0;z-index:1;transform:rotate(2.5deg);}
-  .collage .c3{width:40%;height:48%;right:4%;bottom:0;z-index:3;transform:rotate(-2deg);border:5px solid #fff;}
-
-  /* WHY */
+  /* ===== WHY ===== */
   .why{padding:74px 20px 66px;text-align:center;}
   .why h2{font-size:clamp(26px,4vw,38px);margin-bottom:12px;color:var(--dark);}
   .why .lead{max-width:620px;margin:0 auto 42px;color:#6b5a54;font-size:16px;}
   .why-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:22px;max-width:1080px;margin:0 auto;}
-  .why-card{
-    background:#fff;border:1px solid #f0e2d4;border-radius:16px;padding:30px 22px;
-    box-shadow:0 4px 20px rgba(43,34,34,0.05);
-  }
+  .why-card{background:#fff;border:1px solid #f0e2d4;border-radius:16px;padding:30px 22px;box-shadow:0 4px 20px rgba(43,34,34,0.05);}
   .why-card .icon{font-size:32px;margin-bottom:14px;}
   .why-card h3{font-size:18px;margin-bottom:8px;color:var(--dark);}
   .why-card p{font-size:14px;color:#7a6a64;}
 
-  /* GALLERY */
-  .gallery{padding:0 20px 74px;}
+  /* ===== GALLERY: layered magazine spread, no crop ===== */
+  .gallery{padding:10px 20px 90px;background:var(--bg);}
   .gallery h2{text-align:center;font-size:clamp(24px,3.4vw,34px);color:var(--dark);margin-bottom:8px;}
-  .gallery .lead{text-align:center;color:#6b5a54;font-size:15px;margin-bottom:30px;}
-  .g-grid{
-    display:grid;grid-template-columns:repeat(5,1fr);gap:14px;max-width:1080px;margin:0 auto;
+  .gallery .lead{text-align:center;color:#6b5a54;font-size:15px;margin-bottom:36px;}
+  .spread{
+    position:relative;max-width:1080px;margin:0 auto;
+    display:grid;grid-template-columns:repeat(5,1fr);align-items:center;
   }
-  .g-grid img{
-    width:100%;aspect-ratio:2/3;object-fit:cover;border-radius:12px;
-    box-shadow:0 8px 24px rgba(43,34,34,0.12);transition:transform .3s ease;
+  .spread img{
+    width:118%;
+    aspect-ratio:2/3;object-fit:cover;object-position:top center;
+    border:6px solid #fff;border-radius:8px;
+    box-shadow:0 16px 40px rgba(43,34,34,0.25);
+    transition:transform .3s ease, z-index .3s;
+    position:relative;
   }
-  .g-grid img:hover{transform:translateY(-6px);}
+  .spread img:nth-child(1){transform:rotate(-4deg);z-index:1;}
+  .spread img:nth-child(2){transform:rotate(2.5deg) translateY(-26px);z-index:2;margin-left:-10%;}
+  .spread img:nth-child(3){transform:rotate(-1.5deg) translateY(12px);z-index:3;margin-left:-12%;}
+  .spread img:nth-child(4){transform:rotate(3deg) translateY(-20px);z-index:2;margin-left:-10%;}
+  .spread img:nth-child(5){transform:rotate(-2.5deg);z-index:1;margin-left:-12%;}
+  .spread img:hover{transform:scale(1.06) rotate(0deg);z-index:9;}
 
-  /* INFO */
+  /* ===== INFO ===== */
   .info{background:var(--dark);color:#fff;padding:58px 20px;}
   .info-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:26px;max-width:960px;margin:0 auto;}
   .info-item{text-align:center;}
@@ -104,7 +124,7 @@
   .info-item p{font-size:16px;line-height:1.55;}
   .info-item a{color:#fff;text-decoration:none;}
 
-  /* FORM */
+  /* ===== FORM ===== */
   .form-section{padding:72px 20px 90px;background:linear-gradient(180deg,#fffaf5 0%,#f7ecdf 100%);}
   .form-wrap{
     max-width:520px;margin:0 auto;background:#fff;border-radius:20px;padding:40px 32px;
@@ -132,33 +152,47 @@
   footer a{color:var(--gold);text-decoration:none;}
 
   @media (max-width:860px){
-    .hero-inner{grid-template-columns:1fr;gap:34px;}
-    .collage{height:420px;order:-1;}
-    .g-grid{grid-template-columns:repeat(2,1fr);}
-    .g-grid img:nth-child(5){grid-column:span 2;aspect-ratio:4/3;}
+    .wall{inset:-10% -14%;}
+    .wall img{width:44%;margin:-3% -2% 0 0;}
+    .spread{grid-template-columns:repeat(2,1fr);gap:0;row-gap:18px;}
+    .spread img{width:112%;}
+    .spread img:nth-child(2){margin-left:-14%;}
+    .spread img:nth-child(3){margin-left:0;transform:rotate(-2deg);}
+    .spread img:nth-child(4){margin-left:-14%;}
+    .spread img:nth-child(5){grid-column:span 2;width:70%;margin:-6% auto 0;transform:rotate(1.5deg);}
   }
 </style>
 </head>
 <body>
 
   <section class="hero">
-    <div class="hero-inner">
-      <div>
-        <div class="hero-eyebrow">DuyMax Studio - Bắc Ninh</div>
-        <h1>Thử Làm <em>Cô Dâu</em></h1>
-        <p class="sub">Một ngày duy nhất 30/7 - trải nghiệm trọn vẹn cảm giác cô dâu: makeup, váy cưới cao cấp và bộ ảnh chuyên nghiệp từ DuyMax Studio.</p>
-        <div class="hero-meta">
-          <span class="meta-pill">🗓 <strong>Thứ Năm, 30/07/2026</strong></span>
-          <span class="meta-pill">📍 <strong>234 Luy Lâu, Vũ Ninh, TP Bắc Ninh</strong></span>
-          <span class="meta-pill">☎ Hotline: <strong>097.560.46.66</strong></span>
-        </div>
-        <a href="#dangky" class="btn">Đăng Ký Miễn Phí</a>
+    <div class="wall" aria-hidden="true">
+      <img src="photo1.jpg" alt="">
+      <img src="photo2.jpg" alt="">
+      <img src="photo3.jpg" alt="">
+      <img src="photo4.jpg" alt="">
+      <img src="photo5.jpg" alt="">
+      <img src="photo3.jpg" alt="">
+      <img src="photo5.jpg" alt="">
+      <img src="photo1.jpg" alt="">
+      <img src="photo4.jpg" alt="">
+      <img src="photo2.jpg" alt="">
+      <img src="photo5.jpg" alt="">
+      <img src="photo2.jpg" alt="">
+      <img src="photo4.jpg" alt="">
+      <img src="photo1.jpg" alt="">
+      <img src="photo3.jpg" alt="">
+    </div>
+    <div class="hero-content">
+      <div class="hero-eyebrow">DuyMax Studio - Bắc Ninh</div>
+      <h1>Thử Làm <em>Cô Dâu</em></h1>
+      <p class="sub">Một ngày duy nhất 30/7 - trải nghiệm trọn vẹn cảm giác cô dâu: makeup, váy cưới cao cấp và bộ ảnh chuyên nghiệp từ DuyMax Studio.</p>
+      <div class="hero-meta">
+        <span class="meta-pill">🗓 <strong>30/07/2026</strong></span>
+        <span class="meta-pill">📍 <strong>234 Luy Lâu, Vũ Ninh, TP Bắc Ninh</strong></span>
+        <span class="meta-pill">☎ <strong>097.560.46.66</strong></span>
       </div>
-      <div class="collage">
-        <img class="c1" src="photo1.jpg" alt="Cô dâu DuyMax Studio">
-        <img class="c2" src="photo4.jpg" alt="Váy cưới DuyMax Studio">
-        <img class="c3" src="photo2.jpg" alt="Makeup cô dâu DuyMax Studio">
-      </div>
+      <a href="#dangky" class="btn">Đăng Ký Miễn Phí</a>
     </div>
   </section>
 
@@ -194,12 +228,12 @@
   <section class="gallery">
     <h2>Khoảnh khắc tại DuyMax Studio</h2>
     <p class="lead">Bạn cũng có thể xinh đẹp thế này - hãy đến và trải nghiệm.</p>
-    <div class="g-grid">
-      <img src="photo1.jpg" alt="Ảnh cô dâu 1" loading="lazy">
-      <img src="photo2.jpg" alt="Ảnh cô dâu 2" loading="lazy">
-      <img src="photo3.jpg" alt="Ảnh cô dâu 3" loading="lazy">
-      <img src="photo4.jpg" alt="Ảnh cô dâu 4" loading="lazy">
-      <img src="photo5.jpg" alt="Ảnh cô dâu 5" loading="lazy">
+    <div class="spread">
+      <img src="photo3.jpg" alt="Ảnh cô dâu DuyMax Studio 1" loading="lazy">
+      <img src="photo1.jpg" alt="Ảnh cô dâu DuyMax Studio 2" loading="lazy">
+      <img src="photo2.jpg" alt="Ảnh cô dâu DuyMax Studio 3" loading="lazy">
+      <img src="photo4.jpg" alt="Ảnh cô dâu DuyMax Studio 4" loading="lazy">
+      <img src="photo5.jpg" alt="Ảnh cô dâu DuyMax Studio 5" loading="lazy">
     </div>
   </section>
 
@@ -245,7 +279,7 @@
             <label>Ngày cưới dự kiến</label>
             <input type="date" id="weddingDate" name="weddingDate">
           </div>
-          <button type="submit" class="btn gold submit-btn" id="submitBtn">Gửi Đăng Ký</button>
+          <button type="submit" class="btn submit-btn" id="submitBtn">Gửi Đăng Ký</button>
           <p class="error-msg" id="errorMsg">Có lỗi xảy ra, vui lòng thử lại hoặc gọi hotline 097.560.46.66.</p>
           <p class="form-note">Thông tin của bạn chỉ được DuyMax Studio sử dụng để liên hệ tư vấn chương trình.</p>
         </form>
