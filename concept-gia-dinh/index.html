@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Concept Ảnh Gia Đình 2026 — DuyMax Studio</title>
+<meta name="description" content="Bộ sưu tập concept chụp ảnh gia đình 2026 tại DuyMax Studio Bắc Ninh: studio sang trọng, tối giản, Hàn Quốc, Tết đoàn viên, ngoại cảnh. Chọn concept và nhận tư vấn miễn phí.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;0,900;1,400;1,500&family=Cormorant+Garamond:ital,wght@0,400;1,400&family=Be+Vietnam+Pro:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{--paper:#faf7f2;--ink:#111;--grey:#6f6a63;--hair:#dcd5c9;--red:#c0182b;}
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{font-family:'Be Vietnam Pro',sans-serif;background:var(--paper);color:var(--ink);line-height:1.6;font-weight:300;overflow-x:hidden;}
+  h1,h2,h3,.serif{font-family:'Playfair Display',serif;}
+  .caps{font-size:11px;letter-spacing:3px;text-transform:uppercase;font-weight:500;}
+  a{color:inherit;}
+
+  /* Masthead */
+  .masthead{text-align:center;padding:26px 20px 0;}
+  .top-line{display:flex;justify-content:space-between;max-width:1200px;margin:0 auto 14px;font-size:10.5px;letter-spacing:2.5px;text-transform:uppercase;color:var(--grey);gap:10px;}
+  .top-line .red{color:var(--red);font-weight:600;}
+  .logo{font-size:clamp(56px,12vw,130px);font-weight:900;letter-spacing:.04em;line-height:.95;}
+  .under{margin:10px 0 22px;font-size:11px;letter-spacing:5px;text-transform:uppercase;color:var(--grey);}
+  hr.hairline{border:none;border-top:1px solid var(--hair);max-width:1200px;margin:0 auto;}
+
+  .hero{text-align:center;padding:50px 20px 30px;max-width:880px;margin:0 auto;}
+  .hero .kicker{color:var(--red);font-weight:600;margin-bottom:16px;}
+  .hero h2{font-size:clamp(40px,7vw,84px);font-weight:500;line-height:1.04;}
+  .hero h2 em{font-style:italic;font-weight:400;}
+  .hero p{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:clamp(18px,2.3vw,23px);color:var(--grey);margin:20px auto 0;max-width:600px;}
+
+  /* How it works */
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);max-width:1000px;margin:20px auto 10px;border-top:1px solid var(--hair);border-bottom:1px solid var(--hair);}
+  .steps div{padding:20px 18px;text-align:center;font-size:14px;}
+  .steps div+div{border-left:1px solid var(--hair);}
+  .steps b{display:block;font-family:'Playfair Display',serif;font-size:26px;font-weight:500;}
+
+  /* Filters */
+  .filters{position:sticky;top:0;z-index:20;background:rgba(250,247,242,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--hair);padding:12px 16px;}
+  .filter-row{max-width:1200px;margin:0 auto;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;align-items:center;}
+  .filter-row::-webkit-scrollbar{display:none;}
+  .filter-row+.filter-row{margin-top:8px;}
+  .filter-row .lbl{font-size:10.5px;letter-spacing:2px;text-transform:uppercase;color:var(--grey);white-space:nowrap;margin-right:4px;}
+  .chip{border:1px solid var(--hair);background:transparent;padding:7px 14px;font:500 12.5px 'Be Vietnam Pro',sans-serif;white-space:nowrap;cursor:pointer;border-radius:999px;color:var(--ink);transition:.2s;}
+  .chip:hover{border-color:var(--ink);}
+  .chip.on{background:var(--ink);color:var(--paper);border-color:var(--ink);}
+
+  /* Group + grid */
+  main{max-width:1200px;margin:0 auto;padding:10px 16px 140px;}
+  .group{margin-top:46px;}
+  .group-head{display:flex;align-items:baseline;gap:14px;border-bottom:1px solid var(--ink);padding-bottom:10px;margin-bottom:22px;}
+  .group-head .no{font-family:'Playfair Display',serif;font-style:italic;color:var(--red);font-size:20px;}
+  .group-head h3{font-size:clamp(24px,3.4vw,34px);font-weight:500;}
+  .group-head p{margin-left:auto;color:var(--grey);font-size:13px;text-align:right;max-width:340px;}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:26px;}
+
+  .card{background:#fff;border:1px solid var(--hair);display:flex;flex-direction:column;transition:.25s;}
+  .card:hover{box-shadow:0 10px 30px rgba(0,0,0,.07);}
+  .card.picked{outline:2px solid var(--red);outline-offset:-2px;}
+  .gallery{position:relative;aspect-ratio:4/5;overflow:hidden;background:#eee;cursor:zoom-in;}
+  .gallery img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .5s;}
+  .gallery img.show{opacity:1;}
+  .ph{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:18px;color:#fff;}
+  .ph .ph-name{font-family:'Playfair Display',serif;font-size:30px;line-height:1.1;text-shadow:0 1px 10px rgba(0,0,0,.25);}
+  .ph .ph-note{font-size:10.5px;letter-spacing:2px;text-transform:uppercase;opacity:.85;margin-top:6px;}
+  .dots{position:absolute;bottom:10px;right:12px;display:flex;gap:5px;z-index:2;}
+  .dots i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.5);}
+  .dots i.on{background:#fff;}
+  .tag-hot{position:absolute;top:12px;left:12px;z-index:2;background:var(--red);color:#fff;font-size:10px;letter-spacing:2px;text-transform:uppercase;padding:4px 9px;font-weight:600;}
+  .body{padding:18px 18px 20px;display:flex;flex-direction:column;gap:10px;flex:1;}
+  .body h4{font-family:'Playfair Display',serif;font-size:23px;font-weight:500;line-height:1.2;}
+  .mood{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:17px;color:var(--grey);line-height:1.4;}
+  .palette{display:flex;gap:6px;align-items:center;}
+  .palette span{width:22px;height:22px;border-radius:50%;border:1px solid rgba(0,0,0,.08);}
+  .palette small{font-size:11.5px;color:var(--grey);margin-left:4px;}
+  dl{display:grid;grid-template-columns:96px 1fr;gap:5px 10px;font-size:13px;border-top:1px dashed var(--hair);padding-top:10px;}
+  dt{color:var(--grey);font-size:11px;letter-spacing:1.4px;text-transform:uppercase;padding-top:2px;}
+  .pick{margin-top:auto;border:1px solid var(--ink);background:var(--ink);color:var(--paper);padding:12px;font:600 12px 'Be Vietnam Pro',sans-serif;letter-spacing:2.5px;text-transform:uppercase;cursor:pointer;transition:.2s;}
+  .pick:hover{background:transparent;color:var(--ink);}
+  .card.picked .pick{background:var(--red);border-color:var(--red);color:#fff;}
+  .empty{text-align:center;color:var(--grey);padding:60px 0;display:none;}
+
+  /* Tray */
+  .tray{position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--ink);color:var(--paper);padding:12px 16px;transform:translateY(110%);transition:.3s;}
+  .tray.on{transform:none;}
+  .tray-in{max-width:1200px;margin:0 auto;display:flex;align-items:center;gap:14px;flex-wrap:wrap;}
+  .tray .names{flex:1;font-size:13.5px;min-width:180px;}
+  .tray .names b{font-weight:600;}
+  .tray button{background:var(--paper);color:var(--ink);border:none;padding:12px 22px;font:600 12px 'Be Vietnam Pro',sans-serif;letter-spacing:2px;text-transform:uppercase;cursor:pointer;}
+
+  /* Form */
+  .form-section{background:var(--ink);color:var(--paper);padding:70px 20px 90px;}
+  .form-wrap{max-width:620px;margin:0 auto;}
+  .form-wrap h2{font-size:clamp(34px,5vw,52px);font-weight:500;text-align:center;}
+  .form-wrap h2 em{font-style:italic;}
+  .form-wrap .sub{text-align:center;color:#bdb6ab;margin:10px 0 30px;font-size:14px;}
+  .chosen{border:1px solid #3a3733;padding:12px 14px;margin-bottom:18px;font-size:14px;min-height:48px;}
+  .chosen em{color:#8b857c;}
+  .field{margin-bottom:16px;}
+  .field label{display:block;font-size:11px;letter-spacing:2px;text-transform:uppercase;margin-bottom:6px;color:#d6cfc4;}
+  .field input,.field select,.field textarea{width:100%;background:transparent;border:none;border-bottom:1px solid #5a5650;color:var(--paper);padding:10px 2px;font:300 16px 'Be Vietnam Pro',sans-serif;}
+  .field select option{color:#111;}
+  .field input:focus,.field select:focus,.field textarea:focus{outline:none;border-bottom-color:var(--paper);}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+  .submit{width:100%;margin-top:10px;background:var(--paper);color:var(--ink);border:1px solid var(--paper);padding:16px;font:600 12.5px 'Be Vietnam Pro',sans-serif;letter-spacing:3px;text-transform:uppercase;cursor:pointer;}
+  .alt{display:flex;gap:10px;margin-top:12px;}
+  .alt a{flex:1;text-align:center;border:1px solid #5a5650;padding:12px;text-decoration:none;font-size:12px;letter-spacing:2px;text-transform:uppercase;}
+  .note{font-size:12px;color:#8b857c;text-align:center;margin-top:14px;}
+  .ok{display:none;text-align:center;padding:30px 0;}
+  .ok .serif{font-size:44px;font-style:italic;}
+  .err{display:none;color:#ff9a9a;font-size:13px;margin-top:10px;text-align:center;}
+
+  footer{text-align:center;padding:30px 20px 100px;font-size:13px;color:var(--grey);}
+  footer .logo-sm{font-family:'Playfair Display',serif;font-weight:900;font-size:28px;letter-spacing:.08em;color:var(--ink);}
+
+  /* Lightbox */
+  .lb{position:fixed;inset:0;background:rgba(10,10,10,.94);z-index:60;display:none;align-items:center;justify-content:center;}
+  .lb.on{display:flex;}
+  .lb img{max-width:92vw;max-height:84vh;object-fit:contain;}
+  .lb .x,.lb .nav{position:absolute;color:#fff;background:none;border:none;font-size:34px;cursor:pointer;padding:10px 16px;}
+  .lb .x{top:10px;right:10px;}
+  .lb .prev{left:4px;top:50%;transform:translateY(-50%);}
+  .lb .next{right:4px;top:50%;transform:translateY(-50%);}
+  .lb .cap{position:absolute;bottom:18px;left:0;right:0;text-align:center;color:#ddd;font-family:'Playfair Display',serif;font-size:20px;}
+
+  @media (max-width:640px){
+    .steps{grid-template-columns:1fr;}
+    .steps div+div{border-left:none;border-top:1px solid var(--hair);}
+    .group-head{flex-wrap:wrap;}
+    .group-head p{margin-left:0;text-align:left;}
+    .row2{grid-template-columns:1fr;}
+    .top-line span:nth-child(2){display:none;}
+  }
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="top-line"><span>Bắc Ninh</span><span class="red">Lookbook 2026</span><span>Family Edition</span></div>
+  <h1 class="logo">DUYMAX</h1>
+  <div class="under">Studio &nbsp;·&nbsp; <b>Ảnh Gia Đình</b> &nbsp;·&nbsp; Makeup</div>
+  <hr class="hairline">
+</header>
+
+<section class="hero">
+  <div class="caps kicker">Bộ sưu tập concept</div>
+  <h2>Chọn khung hình cho <em>gia đình bạn</em></h2>
+  <p>Mỗi concept đã có sẵn tông màu, gợi ý trang phục và bối cảnh. Anh chị chỉ cần chọn concept mình thích, phần còn lại DuyMax lo.</p>
+</section>
+
+<div class="steps">
+  <div><b>01</b>Xem &amp; lọc concept theo dịp, số người</div>
+  <div><b>02</b>Bấm “Chọn concept” (tối đa 3)</div>
+  <div><b>03</b>Gửi thông tin — tư vấn viên gọi lại báo giá</div>
+</div>
+
+<nav class="filters">
+  <div class="filter-row" id="groupFilter"><span class="lbl">Phong cách</span></div>
+  <div class="filter-row" id="sizeFilter"><span class="lbl">Số người</span></div>
+</nav>
+
+<main id="catalog"></main>
+<p class="empty" id="empty">Chưa có concept phù hợp bộ lọc — anh chị thử chọn lại nhé.</p>
+
+<section class="form-section" id="tuvan">
+  <div class="form-wrap">
+    <div id="formBox">
+      <h2>Nhận tư vấn <em>concept</em></h2>
+      <p class="sub">Miễn phí — tư vấn viên gọi lại trong giờ làm việc, gửi bảng giá theo đúng concept anh chị chọn.</p>
+      <div class="chosen" id="chosenBox"><em>Chưa chọn concept nào — anh chị có thể chọn ở trên hoặc để tư vấn viên gợi ý.</em></div>
+      <form id="leadForm">
+        <div class="field"><label>Họ và tên *</label><input id="f_name" required placeholder="Nguyễn Văn A"></div>
+        <div class="row2">
+          <div class="field"><label>Số điện thoại / Zalo *</label><input id="f_phone" type="tel" required pattern="[0-9+\s.]{9,14}" placeholder="09xx xxx xxx"></div>
+          <div class="field"><label>Số người chụp</label>
+            <select id="f_size"><option value="">— Chọn —</option><option>2–3 người</option><option>4–5 người</option><option>6–10 người</option><option>Trên 10 người</option></select></div>
+        </div>
+        <div class="row2">
+          <div class="field"><label>Ngày dự kiến</label><input id="f_date" type="date"></div>
+          <div class="field"><label>Hình thức</label>
+            <select id="f_place"><option value="">— Chọn —</option><option>Tại studio</option><option>Ngoại cảnh</option><option>Tại nhà</option><option>Chưa rõ, cần tư vấn</option></select></div>
+        </div>
+        <div class="field"><label>Ghi chú (có ông bà, em bé, thú cưng…)</label><textarea id="f_note" rows="2"></textarea></div>
+        <button class="submit" id="submitBtn" type="submit">Gửi yêu cầu tư vấn</button>
+        <p class="err" id="errMsg">Chưa gửi được. Anh chị vui lòng gọi hotline 097.560.46.66 hoặc nhắn Zalo giúp DuyMax nhé.</p>
+        <div class="alt">
+          <a href="tel:0975604666">Gọi hotline</a>
+          <a href="https://zalo.me/0975604666" target="_blank" rel="noopener" id="zaloBtn">Nhắn Zalo</a>
+        </div>
+        <p class="note">Thông tin chỉ dùng để DuyMax Studio liên hệ tư vấn.</p>
+      </form>
+    </div>
+    <div class="ok" id="okBox">
+      <div class="serif">Cảm ơn!</div>
+      <p style="margin-top:10px;color:#d6cfc4">DuyMax đã nhận yêu cầu. Tư vấn viên sẽ gọi lại cho anh chị sớm nhất.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="logo-sm">DUYMAX</div>
+  <p>234 Luy Lâu, Vũ Ninh, TP Bắc Ninh — Hotline <a href="tel:0975604666">097.560.46.66</a> — <a href="https://www.facebook.com/duymaxstudiofage" target="_blank" rel="noopener">Fanpage</a></p>
+</footer>
+
+<div class="tray" id="tray"><div class="tray-in">
+  <div class="names" id="trayNames"></div>
+  <button id="trayBtn">Nhận tư vấn →</button>
+</div></div>
+
+<div class="lb" id="lb">
+  <button class="x" id="lbX" aria-label="Đóng">×</button>
+  <button class="nav prev" id="lbPrev" aria-label="Ảnh trước">‹</button>
+  <img id="lbImg" alt="">
+  <button class="nav next" id="lbNext" aria-label="Ảnh sau">›</button>
+  <div class="cap" id="lbCap"></div>
+</div>
+
+<script>
+/* =====================================================================
+   CẤU HÌNH
+   - SCRIPT_URL: link Google Apps Script nhận lead (để trống = chỉ mở Zalo).
+     Nên tạo Sheet/Script RIÊNG cho trang này, không dùng chung sheet sự kiện
+     "Thử làm cô dâu" để dữ liệu không bị lẫn.
+   - Ảnh: bỏ vào thư mục  anh/  với tên  <id>-1.jpg, <id>-2.jpg, <id>-3.jpg
+     (id xem trong danh sách CONCEPTS bên dưới). Thiếu ảnh -> tự hiện ô màu.
+   ===================================================================== */
+var SCRIPT_URL = "";
+var IMG_DIR = "anh/";
+var IMG_PER_CONCEPT = 3;
+var MAX_PICK = 3;
+
+var GROUPS = [
+  {id:"studio",  name:"Studio sang trọng",     desc:"Ánh sáng studio, bố cục trang trọng — hợp làm ảnh treo tường."},
+  {id:"minimal", name:"Tối giản & Hàn Quốc",   desc:"Tông sáng, nhẹ nhàng, ‘timeless’ — xem lại 10 năm vẫn đẹp."},
+  {id:"color",   name:"Màu sắc & vui nhộn",    desc:"Dành cho nhà có bé, thích ảnh tươi, nhiều cảm xúc."},
+  {id:"tet",     name:"Tết đoàn viên 2026",    desc:"Mùa cao điểm — nên đặt lịch sớm trước Tết 4–6 tuần."},
+  {id:"outdoor", name:"Ngoại cảnh & tại nhà",  desc:"Khoảnh khắc tự nhiên, đời thường, ánh sáng thật."}
+];
+
+var SIZES = [
+  {id:"s",  name:"2–3 người"},
+  {id:"m",  name:"4–5 người"},
+  {id:"l",  name:"6–10 người"},
+  {id:"xl", name:"Trên 10 người"}
+];
+
+var CONCEPTS = [
+  {id:"family-lounge", group:"studio", hot:true, name:"Family Lounge",
+   mood:"Sang trọng, quyền quý — cả nhà quây quần quanh bộ ghế cổ điển.",
+   colors:["#1b1b1b","#5b3a29","#a47551","#e9dcc9"], tone:"Đen – nâu gỗ – kem",
+   outfit:"Cả nhà đồng phục đen; nữ đầm/vest đen, nam sơ mi đen hoặc vest.",
+   set:"Nền nâu trầm, ghế bành/sofa, đèn tối có điểm nhấn.",
+   size:["m","l","xl"], fit:"Nhà đông người, nhiều thế hệ; ảnh treo phòng khách."},
+  {id:"ba-the-he", group:"studio", hot:true, name:"Ba thế hệ tông ấm",
+   mood:"Ông bà ở trung tâm, con cháu vây quanh — ấm áp và đủ đầy.",
+   colors:["#6b4a2f","#b08a63","#d9c3a0","#f3ead8"], tone:"Nâu – be – vàng nhạt",
+   outfit:"Tông be/nâu; ông bà có thể mặc áo dài hoặc sơ mi lụa.",
+   set:"Phông trơn tông ấm, ghế cho ông bà ngồi giữa.",
+   size:["l","xl"], fit:"Mừng thọ, kỷ niệm, gia đình có ông bà trên 65 tuổi."},
+  {id:"den-trang", group:"studio", name:"Đen trắng Fine-art",
+   mood:"Cổ điển, giàu cảm xúc — tập trung vào ánh mắt và cái ôm.",
+   colors:["#0e0e0e","#4a4a4a","#9a9a9a","#f2f2f2"], tone:"Đen – xám – trắng",
+   outfit:"Đồ trơn không họa tiết, tông đen/trắng/xám.",
+   set:"Nền tối, ánh sáng một nguồn, cận cảnh và tương tác.",
+   size:["s","m"], fit:"Vợ chồng + con nhỏ, thích ảnh nghệ thuật."},
+
+  {id:"ao-trang-minimal", group:"minimal", hot:true, name:"Áo trắng Minimal",
+   mood:"Trong trẻo, tinh khôi — đơn giản mà không bao giờ lỗi mốt.",
+   colors:["#ffffff","#f1eee8","#d8d2c6","#9c958a"], tone:"Trắng – kem – xám ấm",
+   outfit:"Cả nhà áo trắng + quần/váy be hoặc denim nhạt.",
+   set:"Phông trắng/kem, sàn gỗ sáng, ánh sáng mềm.",
+   size:["s","m","l"], fit:"Mọi gia đình — concept an toàn nhất."},
+  {id:"be-sang", group:"minimal", name:"Gia đình tông Be sáng",
+   mood:"Nhẹ nhàng, thanh lịch, ánh sáng cửa sổ dịu dàng.",
+   colors:["#efe4d2","#d8c3a5","#b59b7a","#7a6650"], tone:"Be – cát – nâu sữa",
+   outfit:"Len mỏng, sơ mi linen, váy midi tông be/cát.",
+   set:"Góc phòng khách, rèm voan, cây xanh.",
+   size:["s","m"], fit:"Gia đình trẻ 3–4 người."},
+  {id:"han-quoc", group:"minimal", name:"Hàn Quốc nhẹ nhàng",
+   mood:"Ngọt ngào kiểu phim Hàn — pastel, cười tươi, tạo dáng tự nhiên.",
+   colors:["#f6d6d6","#f9ecd2","#cfe3ef","#e6e0f3"], tone:"Pastel hồng – kem – xanh",
+   outfit:"Đồ pastel đồng bộ; có thể thuê Hanbok cho bé.",
+   set:"Phông pastel, đạo cụ hoa, bóng bay, ghế gỗ trắng.",
+   size:["s","m"], fit:"Nhà có bé gái, mẹ thích phong cách Hàn."},
+
+  {id:"color-block", group:"color", name:"Color Block",
+   mood:"Mỗi người một màu nổi — ảnh vui, năng lượng, rất ‘ăn’ mạng xã hội.",
+   colors:["#e63946","#f4a261","#2a9d8f","#457b9d"], tone:"Đỏ – cam – xanh lá – xanh dương",
+   outfit:"Mỗi thành viên 1 màu trơn (studio tư vấn phối màu).",
+   set:"Phông màu trung tính hoặc phông màu tương phản.",
+   size:["m","l"], fit:"Nhà 5–10 người, nhiều trẻ em."},
+  {id:"co-tich", group:"color", name:"Cổ tích (Fairy tale)",
+   mood:"Bé là công chúa/hoàng tử, cả nhà bước vào câu chuyện cổ tích.",
+   colors:["#f7e1ea","#e8c7de","#c3b1e1","#fdf3d7"], tone:"Hồng phấn – tím lavender – vàng kem",
+   outfit:"Đầm xòe, vương miện, cánh tiên cho bé; bố mẹ đồ trắng/pastel.",
+   set:"Bối cảnh lâu đài, vườn hoa, đèn lấp lánh.",
+   size:["s","m"], fit:"Gia đình có bé 2–8 tuổi, sinh nhật bé."},
+  {id:"picnic", group:"color", name:"Picnic cuối tuần",
+   mood:"Thảm kẻ ô, giỏ bánh trái — ngày nghỉ vui vẻ của cả nhà.",
+   colors:["#c8553d","#f2d0a4","#8fb98b","#fffaf0"], tone:"Đỏ gạch – kem – xanh lá",
+   outfit:"Đồ casual sáng màu, mũ cói, váy hoa nhí.",
+   set:"Thảm picnic, giỏ mây, bánh trái (studio hoặc công viên).",
+   size:["s","m","l"], fit:"Gia đình trẻ, thích ảnh tự nhiên."},
+
+  {id:"ao-dai-doan-vien", group:"tet", hot:true, name:"Áo dài đoàn viên",
+   mood:"Cả nhà áo dài đồng bộ, quây quần bên mâm cỗ ngày Tết.",
+   colors:["#b3122b","#e0b04a","#f6e7c1","#3a2a1a"], tone:"Đỏ – vàng – kem",
+   outfit:"Áo dài gia đình đồng màu (đỏ/vàng/trắng) — studio có sẵn.",
+   set:"Mâm cỗ, bàn thờ gia tiên, sofa, hoa đào/mai.",
+   size:["m","l","xl"], fit:"Ảnh Tết cả đại gia đình — concept bán chạy nhất mùa Tết."},
+  {id:"tet-xua", group:"tet", name:"Tết xưa Retro",
+   mood:"Hoài niệm Tết bao cấp — xe đạp, chiếu cói, phích nước, tranh Đông Hồ.",
+   colors:["#8c2f1b","#c9a66b","#e6d5b8","#4f5d3a"], tone:"Đỏ đô – vàng đất – xanh rêu",
+   outfit:"Áo bà ba, áo tứ thân, áo dài trơn cổ điển.",
+   set:"Bối cảnh nhà xưa, phản gỗ, câu đối, đồ vật cổ.",
+   size:["s","m","l"], fit:"Gia đình thích ảnh có câu chuyện, chất điện ảnh."},
+  {id:"goi-banh-chung", group:"tet", name:"Gói bánh chưng – câu đối",
+   mood:"Khoảnh khắc cả nhà cùng gói bánh, viết câu đối — Tết thật nhất.",
+   colors:["#2f5d3a","#7fa36b","#c0182b","#f1e3c2"], tone:"Xanh lá dong – đỏ – kem",
+   outfit:"Áo dài hoặc áo len ấm áp tông đỏ/kem.",
+   set:"Lá dong, lạt, gạo nếp, mâm gỗ, giấy đỏ câu đối.",
+   size:["m","l","xl"], fit:"Nhà có trẻ nhỏ, ông bà — ảnh nhiều tương tác."},
+  {id:"phao-hoa", group:"tet", name:"Pháo hoa rực rỡ",
+   mood:"Đêm giao thừa lung linh — pháo hoa, đèn lồng, ánh vàng.",
+   colors:["#0d1b2a","#e0b04a","#c0182b","#f5d78e"], tone:"Xanh đêm – vàng kim – đỏ",
+   outfit:"Áo dài/đầm ánh kim, vest tối màu.",
+   set:"Phông đêm, đèn bokeh, pháo hoa hiệu ứng (hậu kỳ).",
+   size:["m","l","xl"], fit:"Ảnh đại gia đình ấn tượng để đăng mạng."},
+
+  {id:"lifestyle-tai-nha", group:"outdoor", name:"Lifestyle tại nhà",
+   mood:"Nấu ăn, đọc sách, chơi đùa — những khoảnh khắc thật ở chính ngôi nhà mình.",
+   colors:["#f3e9dc","#c69c6d","#6b8f71","#3d3d3d"], tone:"Theo màu nhà khách",
+   outfit:"Đồ ở nhà gọn gàng, đồng tông.",
+   set:"Bếp, phòng khách, giường — ekip đến tận nhà.",
+   size:["s","m"], fit:"Gia đình có em bé sơ sinh, ngại ra studio."},
+  {id:"pho-co-chua", group:"outdoor", name:"Phố cổ – Đền chùa",
+   mood:"Đi lễ đầu năm, dạo phố cổ — nắng vàng và nét đẹp truyền thống.",
+   colors:["#a4161a","#e9c46a","#7a6a53","#f4f1de"], tone:"Đỏ son – vàng – rêu cổ",
+   outfit:"Áo dài, áo tấc, cổ phục Việt.",
+   set:"Đền/chùa, phố cổ, mái ngói rêu phong.",
+   size:["s","m","l"], fit:"Gia đình thích văn hóa truyền thống."},
+  {id:"vuon-hoa", group:"outdoor", name:"Vườn hoa – Đồng cỏ",
+   mood:"Nắng chiều, gió nhẹ, cả nhà nắm tay chạy trên đồng cỏ.",
+   colors:["#f7d6a0","#9cbf6b","#ffffff","#d98e73"], tone:"Vàng nắng – xanh cỏ – trắng",
+   outfit:"Váy trắng/hoa nhí, sơ mi linen sáng màu.",
+   set:"Vườn hoa theo mùa, đồng cỏ, giờ vàng (16h–17h30).",
+   size:["s","m","l"], fit:"Gia đình trẻ, thích ảnh tự nhiên, bay bổng."}
+];
+
+/* ===================== RENDER ===================== */
+var state = {group:"all", size:"all", picked:[]};
+var cat = document.getElementById('catalog');
+
+function el(tag, cls, html){ var e=document.createElement(tag); if(cls) e.className=cls; if(html!=null) e.innerHTML=html; return e; }
+function sizeNames(arr){ return arr.map(function(s){ return SIZES.filter(function(x){return x.id===s;})[0].name; }).join(' · '); }
+
+function chips(){
+  var g=document.getElementById('groupFilter'), s=document.getElementById('sizeFilter');
+  [{id:"all",name:"Tất cả"}].concat(GROUPS).forEach(function(x){
+    var c=el('button','chip'+(x.id==='all'?' on':''),x.name); c.type='button';
+    c.onclick=function(){ state.group=x.id; mark(g,c); render(); }; g.appendChild(c);
+  });
+  [{id:"all",name:"Tất cả"}].concat(SIZES).forEach(function(x){
+    var c=el('button','chip'+(x.id==='all'?' on':''),x.name); c.type='button';
+    c.onclick=function(){ state.size=x.id; mark(s,c); render(); }; s.appendChild(c);
+  });
+}
+function mark(row,c){ row.querySelectorAll('.chip').forEach(function(x){x.classList.remove('on');}); c.classList.add('on'); }
+
+function card(k){
+  var c=el('article','card'); c.dataset.id=k.id;
+  if(state.picked.indexOf(k.id)>-1) c.classList.add('picked');
+  var g=el('div','gallery');
+  g.style.background='linear-gradient(135deg,'+k.colors.join(',')+')';
+  var ph=el('div','ph','<div class="ph-name">'+k.name+'</div><div class="ph-note">Ảnh mẫu đang cập nhật</div>');
+  g.appendChild(ph);
+  if(k.hot) g.appendChild(el('span','tag-hot','Được chọn nhiều'));
+  var dots=el('div','dots'); g.appendChild(dots);
+  var imgs=[];
+  for(var i=1;i<=IMG_PER_CONCEPT;i++){
+    (function(i){
+      var im=new Image(); im.loading='lazy'; im.alt=k.name+' — ảnh '+i;
+      im.onload=function(){ imgs.push(im.src); g.appendChild(im); ph.style.display='none';
+        if(imgs.length===1) im.classList.add('show'); dots.appendChild(el('i',imgs.length===1?'on':'')); };
+      im.src=IMG_DIR+k.id+'-'+i+'.jpg';
+    })(i);
+  }
+  var idx=0;
+  g.onclick=function(){ if(imgs.length) openLb(k.name,imgs.slice().sort(),idx); };
+  setInterval(function(){
+    var list=g.querySelectorAll('img'); if(list.length<2) return;
+    list[idx%list.length].classList.remove('show'); dots.children[idx%list.length].classList.remove('on');
+    idx=(idx+1)%list.length; list[idx].classList.add('show'); dots.children[idx].classList.add('on');
+  }, 3200 + Math.random()*1200);
+  c.appendChild(g);
+
+  var b=el('div','body');
+  b.appendChild(el('h4',null,k.name));
+  b.appendChild(el('p','mood',k.mood));
+  var p=el('div','palette'); k.colors.forEach(function(col){ var s=el('span'); s.style.background=col; p.appendChild(s); });
+  p.appendChild(el('small',null,k.tone)); b.appendChild(p);
+  b.appendChild(el('dl',null,
+    '<dt>Trang phục</dt><dd>'+k.outfit+'</dd>'+
+    '<dt>Bối cảnh</dt><dd>'+k.set+'</dd>'+
+    '<dt>Số người</dt><dd>'+sizeNames(k.size)+'</dd>'+
+    '<dt>Phù hợp</dt><dd>'+k.fit+'</dd>'));
+  var btn=el('button','pick',state.picked.indexOf(k.id)>-1?'✓ Đã chọn':'Chọn concept này'); btn.type='button';
+  btn.onclick=function(){ toggle(k.id); };
+  b.appendChild(btn); c.appendChild(b);
+  return c;
+}
+
+function render(){
+  cat.innerHTML=''; var total=0;
+  GROUPS.forEach(function(gr,gi){
+    if(state.group!=='all' && state.group!==gr.id) return;
+    var list=CONCEPTS.filter(function(k){ return k.group===gr.id && (state.size==='all' || k.size.indexOf(state.size)>-1); });
+    if(!list.length) return; total+=list.length;
+    var sec=el('section','group');
+    sec.appendChild(el('div','group-head','<span class="no">No.'+(gi+1)+'</span><h3>'+gr.name+'</h3><p>'+gr.desc+'</p>'));
+    var grid=el('div','grid'); list.forEach(function(k){ grid.appendChild(card(k)); });
+    sec.appendChild(grid); cat.appendChild(sec);
+  });
+  document.getElementById('empty').style.display = total ? 'none' : 'block';
+}
+
+function byId(id){ return CONCEPTS.filter(function(k){return k.id===id;})[0]; }
+function toggle(id){
+  var i=state.picked.indexOf(id);
+  if(i>-1) state.picked.splice(i,1);
+  else { if(state.picked.length>=MAX_PICK){ alert('Anh chị chọn tối đa '+MAX_PICK+' concept nhé — bỏ chọn bớt để thêm concept khác.'); return; } state.picked.push(id); }
+  document.querySelectorAll('.card[data-id="'+id+'"]').forEach(function(c){
+    var on=state.picked.indexOf(id)>-1; c.classList.toggle('picked',on);
+    c.querySelector('.pick').textContent = on?'✓ Đã chọn':'Chọn concept này';
+  });
+  updateTray();
+}
+function pickedNames(){ return state.picked.map(function(id){return byId(id).name;}); }
+function updateTray(){
+  var t=document.getElementById('tray'), n=pickedNames();
+  t.classList.toggle('on', n.length>0);
+  document.getElementById('trayNames').innerHTML='Đã chọn <b>'+n.length+'/'+MAX_PICK+'</b>: '+n.join(', ');
+  document.getElementById('chosenBox').innerHTML = n.length ? 'Concept đã chọn: <b>'+n.join(' · ')+'</b>' :
+    '<em>Chưa chọn concept nào — anh chị có thể chọn ở trên hoặc để tư vấn viên gợi ý.</em>';
+}
+document.getElementById('trayBtn').onclick=function(){ document.getElementById('tuvan').scrollIntoView({behavior:'smooth'}); };
+
+/* Lightbox */
+var lb={list:[],i:0,title:''};
+function openLb(title,list,i){ lb.list=list; lb.i=i%list.length; lb.title=title; showLb(); document.getElementById('lb').classList.add('on'); }
+function showLb(){ document.getElementById('lbImg').src=lb.list[lb.i]; document.getElementById('lbCap').textContent=lb.title+'  ·  '+(lb.i+1)+'/'+lb.list.length; }
+document.getElementById('lbX').onclick=function(){ document.getElementById('lb').classList.remove('on'); };
+document.getElementById('lbPrev').onclick=function(){ lb.i=(lb.i-1+lb.list.length)%lb.list.length; showLb(); };
+document.getElementById('lbNext').onclick=function(){ lb.i=(lb.i+1)%lb.list.length; showLb(); };
+document.getElementById('lb').onclick=function(e){ if(e.target.id==='lb') this.classList.remove('on'); };
+
+/* Nguồn lead (UTM) — để sau này biết khách đến từ Ads/Pancake/Zalo nào */
+function qp(k){ var m=location.search.match(new RegExp('[?&]'+k+'=([^&]*)')); return m?decodeURIComponent(m[1]):''; }
+
+/* Form */
+document.getElementById('leadForm').addEventListener('submit',function(e){
+  e.preventDefault();
+  var v=function(id){return document.getElementById(id).value.trim();};
+  var data={
+    source:'concept-gia-dinh', name:v('f_name'), phone:v('f_phone'), size:v('f_size'),
+    date:v('f_date'), place:v('f_place'), note:v('f_note'), concepts:pickedNames().join(' | '),
+    utm_source:qp('utm_source'), utm_campaign:qp('utm_campaign'), utm_content:qp('utm_content'),
+    sale:qp('sale'), page:location.href, time:new Date().toISOString()
+  };
+  var msg='Chào DuyMax, mình là '+data.name+' ('+data.phone+'). Mình quan tâm concept: '+(data.concepts||'cần tư vấn')+
+          (data.size?'. Số người: '+data.size:'')+(data.date?'. Ngày dự kiến: '+data.date:'')+(data.place?'. Hình thức: '+data.place:'')+'.';
+  var done=function(){ document.getElementById('formBox').style.display='none'; document.getElementById('okBox').style.display='block'; };
+  if(navigator.clipboard) navigator.clipboard.writeText(msg).catch(function(){});
+  if(!SCRIPT_URL){ window.open('https://zalo.me/0975604666','_blank'); done(); return; }
+  var btn=document.getElementById('submitBtn'); btn.disabled=true; btn.textContent='Đang gửi...';
+  fetch(SCRIPT_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(data)})
+    .then(done).catch(function(){ document.getElementById('errMsg').style.display='block'; btn.disabled=false; btn.textContent='Gửi yêu cầu tư vấn'; });
+});
+
+/* Link ?chon=family-lounge,ao-dai-doan-vien  -> chọn sẵn concept khi sale gửi link cho khách */
+qp('chon').split(',').forEach(function(id){ if(byId(id) && state.picked.length<MAX_PICK) state.picked.push(id); });
+chips(); render(); updateTray();
+</script>
+</body>
+</html>
