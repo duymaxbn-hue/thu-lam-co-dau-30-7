@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Concept Ảnh Gia Đình 2026 — DuyMax Studio</title>
+<meta name="robots" content="noindex, nofollow">
 <meta name="description" content="Bộ sưu tập concept chụp ảnh gia đình 2026 tại DuyMax Studio Bắc Ninh: studio sang trọng, tối giản, Hàn Quốc, Tết đoàn viên, ngoại cảnh. Chọn concept và nhận tư vấn miễn phí.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;0,900;1,400;1,500&family=Cormorant+Garamond:ital,wght@0,400;1,400&family=Be+Vietnam+Pro:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -59,11 +60,13 @@
   .card:hover{box-shadow:0 10px 30px rgba(0,0,0,.07);}
   .card.picked{outline:2px solid var(--red);outline-offset:-2px;}
   .gallery{position:relative;aspect-ratio:4/5;overflow:hidden;background:#eee;cursor:zoom-in;}
-  .gallery img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .5s;}
+  .gallery.has{background:#efe9df !important;}
+  .gallery img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity .5s;}
   .gallery img.show{opacity:1;}
   .ph{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:18px;color:#fff;}
   .ph .ph-name{font-family:'Playfair Display',serif;font-size:30px;line-height:1.1;text-shadow:0 1px 10px rgba(0,0,0,.25);}
   .ph .ph-note{font-size:10.5px;letter-spacing:2px;text-transform:uppercase;opacity:.85;margin-top:6px;}
+  .credit{position:absolute;left:10px;bottom:8px;z-index:2;font-size:10px;letter-spacing:1px;color:#6f6a63;background:rgba(250,247,242,.85);padding:2px 7px;}
   .dots{position:absolute;bottom:10px;right:12px;display:flex;gap:5px;z-index:2;}
   .dots i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.5);}
   .dots i.on{background:#fff;}
@@ -149,6 +152,7 @@
   <div class="caps kicker">Bộ sưu tập concept</div>
   <h2>Chọn khung hình cho <em>gia đình bạn</em></h2>
   <p>Mỗi concept đã có sẵn tông màu, gợi ý trang phục và bối cảnh. Anh chị chỉ cần chọn concept mình thích, phần còn lại DuyMax lo.</p>
+  <small style="display:block;margin-top:14px;font-size:12px;color:#8b857c;">Ảnh minh họa mang tính tham khảo concept, tổng hợp từ các nguồn ghi bên dưới mỗi ảnh. DuyMax Studio thực hiện theo concept tương đương.</small>
 </section>
 
 <div class="steps">
@@ -229,15 +233,15 @@
    ===================================================================== */
 var SCRIPT_URL = "";
 var IMG_DIR = "anh/";
-var IMG_PER_CONCEPT = 3;
+var IMG_PER_CONCEPT = 5;
 var MAX_PICK = 3;
 
 var GROUPS = [
-  {id:"studio",  name:"Studio sang trọng",     desc:"Ánh sáng studio, bố cục trang trọng — hợp làm ảnh treo tường."},
-  {id:"minimal", name:"Tối giản & Hàn Quốc",   desc:"Tông sáng, nhẹ nhàng, ‘timeless’ — xem lại 10 năm vẫn đẹp."},
-  {id:"color",   name:"Màu sắc & vui nhộn",    desc:"Dành cho nhà có bé, thích ảnh tươi, nhiều cảm xúc."},
-  {id:"tet",     name:"Tết đoàn viên 2026",    desc:"Mùa cao điểm — nên đặt lịch sớm trước Tết 4–6 tuần."},
-  {id:"outdoor", name:"Ngoại cảnh & tại nhà",  desc:"Khoảnh khắc tự nhiên, đời thường, ánh sáng thật."}
+  {id:"tet",     name:"Tết & áo dài",           desc:"Mùa cao điểm — nên đặt lịch trước Tết 4–6 tuần."},
+  {id:"studio",  name:"Studio sang trọng",      desc:"Ánh sáng studio, bố cục trang trọng — hợp làm ảnh treo tường."},
+  {id:"minimal", name:"Tối giản & Hàn – Nhật",  desc:"Tông sáng, nhẹ nhàng, ‘timeless’ — xem lại 10 năm vẫn đẹp."},
+  {id:"dip",     name:"Dịp đặc biệt",           desc:"Bầu bí, cưới cùng con, Noel, lễ — ghi lại cột mốc của gia đình."},
+  {id:"outdoor", name:"Ngoại cảnh & tại nhà",   desc:"Khoảnh khắc tự nhiên, đời thường, ánh sáng thật."}
 ];
 
 var SIZES = [
@@ -247,107 +251,138 @@ var SIZES = [
   {id:"xl", name:"Trên 10 người"}
 ];
 
+/* src = nguồn ảnh tham khảo (hiển thị nhỏ dưới ảnh). Khi thay bằng ảnh DuyMax tự chụp, sửa src thành "DuyMax Studio". */
 var CONCEPTS = [
-  {id:"family-lounge", ref:"family portrait studio black outfit armchair", group:"studio", hot:true, name:"Family Lounge",
-   mood:"Sang trọng, quyền quý — cả nhà quây quần quanh bộ ghế cổ điển.",
-   colors:["#1b1b1b","#5b3a29","#a47551","#e9dcc9"], tone:"Đen – nâu gỗ – kem",
-   outfit:"Cả nhà đồng phục đen; nữ đầm/vest đen, nam sơ mi đen hoặc vest.",
-   set:"Nền nâu trầm, ghế bành/sofa, đèn tối có điểm nhấn.",
-   size:["m","l","xl"], fit:"Nhà đông người, nhiều thế hệ; ảnh treo phòng khách."},
-  {id:"ba-the-he", ref:"three generation family portrait warm tone", group:"studio", hot:true, name:"Ba thế hệ tông ấm",
-   mood:"Ông bà ở trung tâm, con cháu vây quanh — ấm áp và đủ đầy.",
-   colors:["#6b4a2f","#b08a63","#d9c3a0","#f3ead8"], tone:"Nâu – be – vàng nhạt",
-   outfit:"Tông be/nâu; ông bà có thể mặc áo dài hoặc sơ mi lụa.",
-   set:"Phông trơn tông ấm, ghế cho ông bà ngồi giữa.",
-   size:["l","xl"], fit:"Mừng thọ, kỷ niệm, gia đình có ông bà trên 65 tuổi."},
-  {id:"den-trang", ref:"black and white fine art family portrait", group:"studio", name:"Đen trắng Fine-art",
-   mood:"Cổ điển, giàu cảm xúc — tập trung vào ánh mắt và cái ôm.",
-   colors:["#0e0e0e","#4a4a4a","#9a9a9a","#f2f2f2"], tone:"Đen – xám – trắng",
-   outfit:"Đồ trơn không họa tiết, tông đen/trắng/xám.",
-   set:"Nền tối, ánh sáng một nguồn, cận cảnh và tương tác.",
-   size:["s","m"], fit:"Vợ chồng + con nhỏ, thích ảnh nghệ thuật."},
-
-  {id:"ao-trang-minimal", ref:"family photoshoot white outfit minimal studio", group:"minimal", hot:true, name:"Áo trắng Minimal",
-   mood:"Trong trẻo, tinh khôi — đơn giản mà không bao giờ lỗi mốt.",
-   colors:["#ffffff","#f1eee8","#d8d2c6","#9c958a"], tone:"Trắng – kem – xám ấm",
-   outfit:"Cả nhà áo trắng + quần/váy be hoặc denim nhạt.",
-   set:"Phông trắng/kem, sàn gỗ sáng, ánh sáng mềm.",
-   size:["s","m","l"], fit:"Mọi gia đình — concept an toàn nhất."},
-  {id:"be-sang", ref:"family photoshoot beige neutral tone", group:"minimal", name:"Gia đình tông Be sáng",
-   mood:"Nhẹ nhàng, thanh lịch, ánh sáng cửa sổ dịu dàng.",
-   colors:["#efe4d2","#d8c3a5","#b59b7a","#7a6650"], tone:"Be – cát – nâu sữa",
-   outfit:"Len mỏng, sơ mi linen, váy midi tông be/cát.",
-   set:"Góc phòng khách, rèm voan, cây xanh.",
-   size:["s","m"], fit:"Gia đình trẻ 3–4 người."},
-  {id:"han-quoc", ref:"korean family photoshoot pastel studio", group:"minimal", name:"Hàn Quốc nhẹ nhàng",
-   mood:"Ngọt ngào kiểu phim Hàn — pastel, cười tươi, tạo dáng tự nhiên.",
-   colors:["#f6d6d6","#f9ecd2","#cfe3ef","#e6e0f3"], tone:"Pastel hồng – kem – xanh",
-   outfit:"Đồ pastel đồng bộ; có thể thuê Hanbok cho bé.",
-   set:"Phông pastel, đạo cụ hoa, bóng bay, ghế gỗ trắng.",
-   size:["s","m"], fit:"Nhà có bé gái, mẹ thích phong cách Hàn."},
-
-  {id:"color-block", ref:"color block family photoshoot", group:"color", name:"Color Block",
-   mood:"Mỗi người một màu nổi — ảnh vui, năng lượng, rất ‘ăn’ mạng xã hội.",
-   colors:["#e63946","#f4a261","#2a9d8f","#457b9d"], tone:"Đỏ – cam – xanh lá – xanh dương",
-   outfit:"Mỗi thành viên 1 màu trơn (studio tư vấn phối màu).",
-   set:"Phông màu trung tính hoặc phông màu tương phản.",
-   size:["m","l"], fit:"Nhà 5–10 người, nhiều trẻ em."},
-  {id:"co-tich", ref:"fairy tale family photoshoot", group:"color", name:"Cổ tích (Fairy tale)",
-   mood:"Bé là công chúa/hoàng tử, cả nhà bước vào câu chuyện cổ tích.",
-   colors:["#f7e1ea","#e8c7de","#c3b1e1","#fdf3d7"], tone:"Hồng phấn – tím lavender – vàng kem",
-   outfit:"Đầm xòe, vương miện, cánh tiên cho bé; bố mẹ đồ trắng/pastel.",
-   set:"Bối cảnh lâu đài, vườn hoa, đèn lấp lánh.",
-   size:["s","m"], fit:"Gia đình có bé 2–8 tuổi, sinh nhật bé."},
-  {id:"picnic", ref:"family picnic photoshoot", group:"color", name:"Picnic cuối tuần",
-   mood:"Thảm kẻ ô, giỏ bánh trái — ngày nghỉ vui vẻ của cả nhà.",
-   colors:["#c8553d","#f2d0a4","#8fb98b","#fffaf0"], tone:"Đỏ gạch – kem – xanh lá",
-   outfit:"Đồ casual sáng màu, mũ cói, váy hoa nhí.",
-   set:"Thảm picnic, giỏ mây, bánh trái (studio hoặc công viên).",
-   size:["s","m","l"], fit:"Gia đình trẻ, thích ảnh tự nhiên."},
-
-  {id:"ao-dai-doan-vien", ref:"ảnh gia đình áo dài tết", group:"tet", hot:true, name:"Áo dài đoàn viên",
-   mood:"Cả nhà áo dài đồng bộ, quây quần bên mâm cỗ ngày Tết.",
-   colors:["#b3122b","#e0b04a","#f6e7c1","#3a2a1a"], tone:"Đỏ – vàng – kem",
-   outfit:"Áo dài gia đình đồng màu (đỏ/vàng/trắng) — studio có sẵn.",
-   set:"Mâm cỗ, bàn thờ gia tiên, sofa, hoa đào/mai.",
-   size:["m","l","xl"], fit:"Ảnh Tết cả đại gia đình — concept bán chạy nhất mùa Tết."},
-  {id:"tet-xua", ref:"chụp ảnh tết xưa gia đình", group:"tet", name:"Tết xưa Retro",
-   mood:"Hoài niệm Tết bao cấp — xe đạp, chiếu cói, phích nước, tranh Đông Hồ.",
+  {id:"tet-lua-la", group:"tet", hot:true, name:"Tết Lụa Là", src:"Gạo Nâu",
+   mood:"Áo dài lụa trắng – xanh ngọc giữa phông tranh non nước, thanh tao và sang.",
+   colors:["#cfe3ee","#8fb6cf","#ffffff","#6b4a2f"], tone:"Xanh ngọc – trắng – nâu gỗ",
+   outfit:"Áo dài lụa trắng/xanh nhạt cho cả nhà, nam áo dài the.",
+   set:"Phông vẽ tay non nước, bàn ghế gỗ cổ, bình hoa mai vàng.",
+   size:["s","m","l"], fit:"Gia đình thích Tết nhẹ nhàng, tinh tế, không quá đỏ.", ref:"ảnh gia đình áo dài tết xanh"},
+  {id:"tet-son-mai", group:"tet", hot:true, name:"Tết Sơn Mài", src:"Gạo Nâu",
+   mood:"Gấm đỏ mận trên nền sơn mài vàng son — quyền quý, đậm chất Tết Việt.",
+   colors:["#7a1730","#b0263f","#c99a3e","#2a1a12"], tone:"Đỏ mận – vàng son – nâu đen",
+   outfit:"Áo dài gấm/nhung đỏ mận, tím than; nam áo dài gấm.",
+   set:"Phông sơn mài vàng, ghế gỗ, bình hoa đào.",
+   size:["m","l","xl"], fit:"Đại gia đình nhiều thế hệ, ảnh treo phòng khách ngày Tết.", ref:"ảnh gia đình áo dài gấm tết sơn mài"},
+  {id:"tet-binh-phong", group:"tet", name:"Tết Bình Phong", src:"Gạo Nâu",
+   mood:"Bình phong, sập gỗ, cành mai — không khí nhà xưa ngày đầu năm.",
+   colors:["#e9d6b0","#c49a4a","#2f5d3a","#f3d9df"], tone:"Kem – vàng mai – xanh lá",
+   outfit:"Nữ áo dài, nam vest hoặc áo dài; phối màu tự do.",
+   set:"Bình phong gỗ, bàn trà, hoa mai, giỏ cúc vàng.",
+   size:["s","m"], fit:"Gia đình trẻ, bố mẹ + con lớn.", ref:"ảnh gia đình tết bình phong hoa mai"},
+  {id:"ao-dai-sac-mau", group:"tet", name:"Áo dài sắc màu", src:"Potonow · Gạo Nâu",
+   mood:"Mỗi người một màu áo dài, tươi rộn ràng như mâm ngũ quả.",
+   colors:["#e3a7c0","#2a7d4f","#e6c14a","#c0182b"], tone:"Hồng – xanh – vàng – đỏ",
+   outfit:"Áo dài nhiều màu, nam áo dài thêu hoặc vest.",
+   set:"Phông xám/trắng trung tính để áo dài nổi bật.",
+   size:["m","l","xl"], fit:"Nhà đông người, muốn ảnh vui, nhiều màu sắc.", ref:"ảnh gia đình áo dài nhiều màu"},
+  {id:"co-phuc-xanh-ngoc", group:"tet", name:"Cổ phục nền xanh rêu", src:"Gạo Nâu",
+   mood:"Áo dài – áo tấc trên nền xanh rêu đậm, trầm mặc và có chiều sâu.",
+   colors:["#1f4a35","#2e6a4a","#f2efe6","#e6c14a"], tone:"Xanh rêu – trắng ngà – vàng",
+   outfit:"Áo tấc, áo dài trơn tông trắng ngà, xanh lá.",
+   set:"Phông xanh rêu đậm, ghế đẩu, hoa sen/hoa cúc.",
+   size:["s","m"], fit:"Gia đình thích cổ phục, văn hóa Việt.", ref:"ảnh gia đình cổ phục việt nam studio"},
+  {id:"tet-xua-pho-co", group:"tet", name:"Tết xưa – Phố cổ", src:"Potonow",
+   mood:"Góc nhà xưa, quán cà phê phố cũ — Tết hoài niệm đậm chất Hà Nội.",
    colors:["#8c2f1b","#c9a66b","#e6d5b8","#4f5d3a"], tone:"Đỏ đô – vàng đất – xanh rêu",
-   outfit:"Áo bà ba, áo tứ thân, áo dài trơn cổ điển.",
-   set:"Bối cảnh nhà xưa, phản gỗ, câu đối, đồ vật cổ.",
-   size:["s","m","l"], fit:"Gia đình thích ảnh có câu chuyện, chất điện ảnh."},
-  {id:"goi-banh-chung", ref:"gia đình gói bánh chưng chụp ảnh", group:"tet", name:"Gói bánh chưng – câu đối",
-   mood:"Khoảnh khắc cả nhà cùng gói bánh, viết câu đối — Tết thật nhất.",
-   colors:["#2f5d3a","#7fa36b","#c0182b","#f1e3c2"], tone:"Xanh lá dong – đỏ – kem",
-   outfit:"Áo dài hoặc áo len ấm áp tông đỏ/kem.",
-   set:"Lá dong, lạt, gạo nếp, mâm gỗ, giấy đỏ câu đối.",
-   size:["m","l","xl"], fit:"Nhà có trẻ nhỏ, ông bà — ảnh nhiều tương tác."},
-  {id:"phao-hoa", ref:"ảnh gia đình tết pháo hoa", group:"tet", name:"Pháo hoa rực rỡ",
-   mood:"Đêm giao thừa lung linh — pháo hoa, đèn lồng, ánh vàng.",
-   colors:["#0d1b2a","#e0b04a","#c0182b","#f5d78e"], tone:"Xanh đêm – vàng kim – đỏ",
-   outfit:"Áo dài/đầm ánh kim, vest tối màu.",
-   set:"Phông đêm, đèn bokeh, pháo hoa hiệu ứng (hậu kỳ).",
-   size:["m","l","xl"], fit:"Ảnh đại gia đình ấn tượng để đăng mạng."},
+   outfit:"Áo dài đỏ, áo len, đồ vintage.",
+   set:"Phố cổ, quán cà phê cũ, góc nhà ấm có đèn vàng.",
+   size:["s","m"], fit:"Gia đình trẻ có con nhỏ, thích ảnh có câu chuyện.", ref:"chụp ảnh tết xưa gia đình phố cổ"},
 
-  {id:"lifestyle-tai-nha", ref:"lifestyle family photoshoot at home", group:"outdoor", name:"Lifestyle tại nhà",
-   mood:"Nấu ăn, đọc sách, chơi đùa — những khoảnh khắc thật ở chính ngôi nhà mình.",
+  {id:"family-lounge", group:"studio", hot:true, name:"Family Lounge", src:"Minh Trí Studio",
+   mood:"Đồng phục đen trên nền nâu ấm, ghế sofa da — sang trọng, hiện đại.",
+   colors:["#111111","#a47551","#c8a47c","#e9dcc9"], tone:"Đen – nâu bò – kem",
+   outfit:"Cả nhà đồ đen: nữ đầm đen, nam sơ mi/len đen.",
+   set:"Phông nâu ấm, sofa da đen, ghế bar.",
+   size:["m","l"], fit:"Gia đình có con lớn, muốn ảnh thời trang.", ref:"family portrait studio black outfit"},
+  {id:"cao-cap-tone-tram", group:"studio", name:"Chân dung cao cấp tone trầm", src:"Gạo Nâu · Potonow",
+   mood:"Ánh sáng tối, đen – kem trầm — như ảnh tạp chí, giàu cảm xúc.",
+   colors:["#0e0e0e","#3b3633","#8d857b","#e8e1d5"], tone:"Đen – xám ấm – kem",
+   outfit:"Đen, xám, kem; chất liệu lụa, len, vest.",
+   set:"Phông tối/xám, ánh sáng một nguồn.",
+   size:["s","m"], fit:"Bố mẹ + con lớn, thích phong cách nghệ thuật.", ref:"fine art family portrait dark tone"},
+  {id:"cao-cap-nen-do", group:"studio", name:"Nền đỏ quyền lực", src:"Gạo Nâu",
+   mood:"Đen trên nền đỏ — nổi bật, mạnh mẽ, rất ‘sang’ khi in khổ lớn.",
+   colors:["#9e1b2c","#c0182b","#111111","#f2efe6"], tone:"Đỏ – đen",
+   outfit:"Đầm đen, vest đen, sơ mi trắng.",
+   set:"Phông đỏ trơn, ghế gỗ đơn.",
+   size:["s","m"], fit:"Vợ chồng + con gái lớn, ảnh kỷ niệm.", ref:"family portrait red background black outfit"},
+  {id:"dai-gia-dinh", group:"studio", hot:true, name:"Đại gia đình", src:"Potonow · Gạo Nâu",
+   mood:"Ba thế hệ quây quần, tông be ấm — đủ đầy và trọn vẹn.",
+   colors:["#efe4d2","#d8c3a5","#b59b7a","#7a6650"], tone:"Be – nâu sữa – trắng",
+   outfit:"Đồng tông be/kem/trắng; ông bà có thể mặc áo dài.",
+   set:"Phông kem, sofa dài, ghế cho ông bà ngồi giữa.",
+   size:["l","xl"], fit:"Mừng thọ, họp mặt, 8–20 người.", ref:"three generation big family portrait beige"},
+
+  {id:"trang-am-minimal", group:"minimal", hot:true, name:"Trắng ấm Minimal", src:"Gạo Nâu · Potonow",
+   mood:"Áo trắng, quần be — đơn giản mà không bao giờ lỗi mốt.",
+   colors:["#ffffff","#f1eee8","#d8d2c6","#1b2a3a"], tone:"Trắng – kem – navy",
+   outfit:"Sơ mi/áo thun trắng, quần be hoặc jean.",
+   set:"Phông trắng/kem, ghế gỗ sáng, ngồi sàn tự nhiên.",
+   size:["s","m","l"], fit:"Mọi gia đình — concept an toàn nhất.", ref:"family photoshoot white outfit minimal studio"},
+  {id:"vang-am-be", group:"minimal", name:"Vàng ấm – Be", src:"Gạo Nâu · Potonow",
+   mood:"Nền vàng be, linen và lụa — dịu dàng, nhiều tương tác cười đùa.",
+   colors:["#e9d6b0","#cdb48c","#9c7f5a","#f7f1e6"], tone:"Vàng be – cát – nâu nhạt",
+   outfit:"Linen, lụa, len mỏng tông be/kem.",
+   set:"Phông vàng be, ánh sáng mềm, tạo dáng vui nhộn.",
+   size:["s","m"], fit:"Gia đình trẻ 3–4 người.", ref:"family photoshoot beige neutral tone"},
+  {id:"han-nhat", group:"minimal", name:"Hanbok & Kimono", src:"Potonow",
+   mood:"Cả nhà hóa thân gia đình Hàn – Nhật, đáng yêu và lạ mắt.",
+   colors:["#f6d6d6","#cfe3ef","#e6e0f3","#2b3a67"], tone:"Pastel hồng – xanh – tím",
+   outfit:"Hanbok hoặc Yukata/Kimono (studio cho thuê).",
+   set:"Phông xám nhạt (Hàn) hoặc vườn xanh (Nhật).",
+   size:["s","m"], fit:"Nhà có bé gái, thích phong cách Hàn/Nhật.", ref:"korean family hanbok photoshoot"},
+
+  {id:"bau-gia-dinh", group:"dip", name:"Bầu cùng gia đình", src:"Potonow",
+   mood:"Bố, mẹ bầu và anh/chị lớn đón em bé — tình cảm, tối giản.",
+   colors:["#ffffff","#e8e4de","#b9c7d8","#2f3b4c"], tone:"Trắng – xám xanh – jean",
+   outfit:"Áo trắng, jean; mẹ có thể lộ bụng bầu.",
+   set:"Phông trắng, ánh sáng cửa sổ.",
+   size:["s","m"], fit:"Mẹ bầu tháng 7–8, kết hợp gói ảnh bầu.", ref:"maternity family photoshoot white"},
+  {id:"cuoi-cung-con", group:"dip", name:"Cưới cùng con", src:"Potonow",
+   mood:"Bố mẹ mặc lại váy cưới – vest, các con làm phù dâu phù rể.",
+   colors:["#ffffff","#e6e6e6","#111111","#d9c3a0"], tone:"Trắng – đen",
+   outfit:"Váy cưới, vest; con mặc đầm/vest mini.",
+   set:"Phông xám/trắng studio.",
+   size:["s","m"], fit:"Kỷ niệm ngày cưới, bố mẹ chưa chụp ảnh cưới.", ref:"family wedding anniversary photoshoot with kids"},
+  {id:"noel", group:"dip", name:"Giáng sinh ấm áp", src:"Potonow",
+   mood:"Cây thông, hộp quà, tuyết trắng — cả nhà đón Noel.",
+   colors:["#c0182b","#1f5a3a","#ffffff","#e0b04a"], tone:"Đỏ – xanh thông – trắng",
+   outfit:"Áo len đỏ/trắng, mũ Noel cho bé.",
+   set:"Phông đỏ, cây thông, hộp quà, tuyết giả.",
+   size:["s","m"], fit:"Gia đình có bé nhỏ, chụp tháng 11–12.", ref:"christmas family photoshoot studio red"},
+  {id:"le-quoc-khanh", group:"dip", name:"Ngày lễ – Quốc khánh", src:"Potonow",
+   mood:"Cờ đỏ sao vàng, Lăng Bác, phố phường ngày lễ — tự hào và ý nghĩa.",
+   colors:["#da251d","#ffcd00","#ffffff","#2f5d3a"], tone:"Đỏ – vàng – trắng",
+   outfit:"Áo trắng, áo cờ đỏ sao vàng cho bé.",
+   set:"Quảng trường, phố trang trí cờ hoa.",
+   size:["s","m"], fit:"Gia đình có con nhỏ, dịp 2/9, 30/4.", ref:"ảnh gia đình quốc khánh 2/9"},
+
+  {id:"lifestyle-tai-nha", group:"outdoor", name:"Lifestyle tại nhà", src:"Potonow",
+   mood:"Chơi đùa, đọc sách, ăn sáng — khoảnh khắc thật trong chính ngôi nhà.",
    colors:["#f3e9dc","#c69c6d","#6b8f71","#3d3d3d"], tone:"Theo màu nhà khách",
    outfit:"Đồ ở nhà gọn gàng, đồng tông.",
-   set:"Bếp, phòng khách, giường — ekip đến tận nhà.",
-   size:["s","m"], fit:"Gia đình có em bé sơ sinh, ngại ra studio."},
-  {id:"pho-co-chua", ref:"ảnh gia đình áo dài phố cổ", group:"outdoor", name:"Phố cổ – Đền chùa",
-   mood:"Đi lễ đầu năm, dạo phố cổ — nắng vàng và nét đẹp truyền thống.",
-   colors:["#a4161a","#e9c46a","#7a6a53","#f4f1de"], tone:"Đỏ son – vàng – rêu cổ",
-   outfit:"Áo dài, áo tấc, cổ phục Việt.",
-   set:"Đền/chùa, phố cổ, mái ngói rêu phong.",
-   size:["s","m","l"], fit:"Gia đình thích văn hóa truyền thống."},
-  {id:"vuon-hoa", ref:"family photoshoot flower field golden hour", group:"outdoor", name:"Vườn hoa – Đồng cỏ",
-   mood:"Nắng chiều, gió nhẹ, cả nhà nắm tay chạy trên đồng cỏ.",
-   colors:["#f7d6a0","#9cbf6b","#ffffff","#d98e73"], tone:"Vàng nắng – xanh cỏ – trắng",
-   outfit:"Váy trắng/hoa nhí, sơ mi linen sáng màu.",
-   set:"Vườn hoa theo mùa, đồng cỏ, giờ vàng (16h–17h30).",
-   size:["s","m","l"], fit:"Gia đình trẻ, thích ảnh tự nhiên, bay bổng."}
+   set:"Phòng khách, sofa, bàn ăn — ekip đến tận nhà.",
+   size:["s","m"], fit:"Gia đình có bé nhỏ, ngại ra studio.", ref:"lifestyle family photoshoot at home"},
+  {id:"picnic", group:"outdoor", name:"Picnic cuối tuần", src:"Potonow",
+   mood:"Thảm kẻ ô, giỏ bánh trái trên bãi cỏ — ngày nghỉ vui vẻ.",
+   colors:["#ffffff","#f2d0a4","#8fb98b","#c8553d"], tone:"Trắng – kem – xanh lá",
+   outfit:"Đồ trắng/kem, váy hoa nhí, mũ cói.",
+   set:"Công viên, bãi cỏ, thảm picnic.",
+   size:["s","m","l"], fit:"Gia đình trẻ, thích ảnh tự nhiên.", ref:"family picnic photoshoot"},
+  {id:"rung-thong-thien-nhien", group:"outdoor", name:"Thiên nhiên – Rừng thông", src:"Gạo Nâu · Potonow",
+   mood:"Nắng xuyên lá, rừng thông, bậc đá — tự do, bay bổng.",
+   colors:["#2f4a2a","#7a8f4a","#c9a66b","#f3ead8"], tone:"Xanh rừng – nâu đất – kem",
+   outfit:"Đồ màu đất: nâu, be, xanh rêu, trắng.",
+   set:"Rừng thông, đồi cỏ, vườn cây — giờ vàng.",
+   size:["s","m","l"], fit:"Gia đình thích du lịch, ảnh tự nhiên.", ref:"family photoshoot forest golden hour"},
+  {id:"bien", group:"outdoor", name:"Biển xanh", src:"Potonow",
+   mood:"Trời xanh, sóng vỗ, cả nhà áo trắng — trong trẻo và tự do.",
+   colors:["#3a86c8","#9fd0f0","#ffffff","#e9d6b0"], tone:"Xanh biển – trắng – cát",
+   outfit:"Áo trắng, váy maxi, sơ mi linen.",
+   set:"Bãi biển, ghềnh đá — sáng sớm hoặc chiều muộn.",
+   size:["s","m","l"], fit:"Kết hợp chuyến du lịch hè của gia đình.", ref:"family beach photoshoot white outfit"}
 ];
 
 /* ===================== RENDER ===================== */
@@ -378,12 +413,13 @@ function card(k){
   var ph=el('div','ph','<div class="ph-name">'+k.name+'</div><div class="ph-note">Ảnh mẫu đang cập nhật</div>');
   g.appendChild(ph);
   if(k.hot) g.appendChild(el('span','tag-hot','Được chọn nhiều'));
+  if(k.src) g.appendChild(el('span','credit','Ảnh tham khảo · '+k.src));
   var dots=el('div','dots'); g.appendChild(dots);
   var imgs=[];
   for(var i=1;i<=IMG_PER_CONCEPT;i++){
     (function(i){
-      var im=new Image(); im.loading='lazy'; im.alt=k.name+' — ảnh '+i;
-      im.onload=function(){ imgs.push(im.src); g.appendChild(im); ph.style.display='none';
+      var im=new Image(); im.decoding='async'; im.alt=k.name+' — ảnh '+i;
+      im.onload=function(){ imgs.push(im.src); g.appendChild(im); ph.style.display='none'; g.classList.add('has');
         if(imgs.length===1) im.classList.add('show'); dots.appendChild(el('i',imgs.length===1?'on':'')); };
       im.src=IMG_DIR+k.id+'-'+i+'.jpg';
     })(i);

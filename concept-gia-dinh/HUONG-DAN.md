@@ -2,42 +2,47 @@
 
 > Tài liệu dùng nội bộ, không gửi cho khách.
 
-## 1. Thêm ảnh mẫu cho từng concept
+## 1. Ảnh mẫu hiện tại
 
-Đặt ảnh vào thư mục `concept-gia-dinh/anh/` và đặt tên theo đúng mẫu `<id>-1.jpg`, `<id>-2.jpg`, `<id>-3.jpg`.
+Đã tải 49 ảnh tham khảo từ **Gạo Nâu**, **Minh Trí Studio** và **Potonow**, xếp vào 21 concept. Nguồn của từng ảnh được ghi ngay dưới ảnh trên trang. Trang được đặt `noindex` để không lên kết quả tìm kiếm Google, chỉ dùng gửi khách tham khảo. Riêng Aloha Media chặn tải ảnh từ bên ngoài nên chưa lấy được.
 
-- Ảnh dọc tỉ lệ 4:5, chiều ngang khoảng 900px, dung lượng dưới 250KB.
-- Concept nào chưa có ảnh sẽ tự hiển thị ô màu theo tông của concept đó.
-- **Chỉ dùng ảnh do DuyMax chụp, hoặc ảnh có quyền sử dụng.** Ảnh của studio khác thuộc bản quyền của họ. Nếu đăng lên trang bán hàng, khách có thể hiểu nhầm đó là sản phẩm của DuyMax, và DuyMax có thể bị báo cáo vi phạm. Ảnh studio khác chỉ nên dùng làm moodboard nội bộ khi lên concept.
+**Lưu ý:** ảnh thuộc bản quyền của các studio trên. Nên lần lượt thay bằng ảnh DuyMax tự chụp, giữ nguyên tên file và sửa `src` của concept đó thành `"DuyMax Studio"`.
 
-| id | Concept | Nhóm | Ảnh cần |
+Quy tắc đặt tên ảnh: `anh/<id>-1.jpg` … `<id>-5.jpg`, ảnh dọc hoặc ngang đều được, chiều lớn nhất khoảng 1000px.
+
+| id | Concept | Nhóm | Nguồn ảnh hiện tại |
 |---|---|---|---|
-| family-lounge | Family Lounge | Studio | 3 |
-| ba-the-he | Ba thế hệ tông ấm | Studio | 3 |
-| den-trang | Đen trắng Fine-art | Studio | 3 |
-| ao-trang-minimal | Áo trắng Minimal | Tối giản | 3 |
-| be-sang | Gia đình tông Be sáng | Tối giản | 3 |
-| han-quoc | Hàn Quốc nhẹ nhàng | Tối giản | 3 |
-| color-block | Color Block | Màu sắc | 3 |
-| co-tich | Cổ tích (Fairy tale) | Màu sắc | 3 |
-| picnic | Picnic cuối tuần | Màu sắc | 3 |
-| ao-dai-doan-vien | Áo dài đoàn viên | Tết | 3 |
-| tet-xua | Tết xưa Retro | Tết | 3 |
-| goi-banh-chung | Gói bánh chưng – câu đối | Tết | 3 |
-| phao-hoa | Pháo hoa rực rỡ | Tết | 3 |
-| lifestyle-tai-nha | Lifestyle tại nhà | Ngoại cảnh | 3 |
-| pho-co-chua | Phố cổ – Đền chùa | Ngoại cảnh | 3 |
-| vuon-hoa | Vườn hoa – Đồng cỏ | Ngoại cảnh | 3 |
+| tet-lua-la | Tết Lụa Là | Tết | Gạo Nâu |
+| tet-son-mai | Tết Sơn Mài | Tết | Gạo Nâu |
+| tet-binh-phong | Tết Bình Phong | Tết | Gạo Nâu |
+| ao-dai-sac-mau | Áo dài sắc màu | Tết | Potonow, Gạo Nâu |
+| co-phuc-xanh-ngoc | Cổ phục nền xanh rêu | Tết | Gạo Nâu |
+| tet-xua-pho-co | Tết xưa – Phố cổ | Tết | Potonow |
+| family-lounge | Family Lounge | Studio | Minh Trí |
+| cao-cap-tone-tram | Chân dung cao cấp tone trầm | Studio | Gạo Nâu, Potonow |
+| cao-cap-nen-do | Nền đỏ quyền lực | Studio | Gạo Nâu |
+| dai-gia-dinh | Đại gia đình | Studio | Potonow, Gạo Nâu |
+| trang-am-minimal | Trắng ấm Minimal | Tối giản | Gạo Nâu, Potonow |
+| vang-am-be | Vàng ấm – Be | Tối giản | Gạo Nâu, Potonow |
+| han-nhat | Hanbok & Kimono | Tối giản | Potonow |
+| bau-gia-dinh | Bầu cùng gia đình | Dịp đặc biệt | Potonow |
+| cuoi-cung-con | Cưới cùng con | Dịp đặc biệt | Potonow |
+| noel | Giáng sinh ấm áp | Dịp đặc biệt | Potonow |
+| le-quoc-khanh | Ngày lễ – Quốc khánh | Dịp đặc biệt | Potonow |
+| lifestyle-tai-nha | Lifestyle tại nhà | Ngoại cảnh | Potonow |
+| picnic | Picnic cuối tuần | Ngoại cảnh | Potonow |
+| rung-thong-thien-nhien | Thiên nhiên – Rừng thông | Ngoại cảnh | Gạo Nâu, Potonow |
+| bien | Biển xanh | Ngoại cảnh | Potonow |
 
-Nội dung từng concept (tên, mô tả, trang phục, số người) được sửa trong mảng `CONCEPTS` của file `index.html`. Muốn thêm hoặc bớt concept thì thêm hoặc xóa một khối `{...}` trong mảng này.
+Nội dung từng concept được sửa trong mảng `CONCEPTS` của file `index.html`.
 
 ## 2. Cách Sale dùng link khi tư vấn
 
 | Tình huống | Link gửi khách |
 |---|---|
 | Khách mới, chưa rõ thích gì | `.../concept-gia-dinh/` |
-| Khách hỏi ảnh Tết | `.../concept-gia-dinh/?chon=ao-dai-doan-vien,tet-xua` |
-| Nhà đông người, có ông bà | `.../concept-gia-dinh/?chon=ba-the-he,family-lounge` |
+| Khách hỏi ảnh Tết | `.../concept-gia-dinh/?chon=tet-son-mai,tet-lua-la` |
+| Nhà đông người, có ông bà | `.../concept-gia-dinh/?chon=dai-gia-dinh,family-lounge` |
 | Gắn tên Sale để đo hiệu quả | thêm `&sale=ten-sale` |
 | Link chạy quảng cáo | thêm `&utm_source=facebook&utm_campaign=tet2026` |
 
